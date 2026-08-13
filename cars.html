@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars Catalog | Apex Auto Luxury Supercars</title>
+    <meta name="description"
+        content="Browse, search, and filter our full luxury supercar and hypercar inventory with custom options, detailed specs, and live price calculators.">
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon"><i class="fas fa-car"></i></div>
+                <div>APEX<span class="highlight">AUTO</span></div>
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="cars.html" class="nav-link active">Cars Catalog</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary btn-sm btn-schedule-test-drive">
+                    <i class="fas fa-calendar-alt"></i> Schedule Test Drive
+                </button>
+                <button class="mobile-toggle" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-hero" style="padding: 4rem 0 2rem 0;">
+            <div class="container">
+                <span class="section-subtitle">Supercar Inventory</span>
+                <h1 class="section-title">Explore <span class="gradient-text">Different Car Models & Options</span></h1>
+                <p class="section-desc" style="max-width: 650px; margin: 0 auto;">Filter by manufacturer, body type,
+                    fuel type, or budget. Select optional packages and configure your dream car.</p>
+            </div>
+        </section>
+
+        <section class="container" id="cars-catalog">
+            <div class="catalog-layout">
+                <aside class="filter-sidebar">
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+                        <h3 style="font-size: 1.15rem;"><i class="fas fa-sliders-h"
+                                style="color:var(--primary-cyan);"></i> Filter Vehicles</h3>
+                        <button id="btn-reset-filters" class="btn btn-outline btn-sm"
+                            style="padding:0.25rem 0.6rem; font-size:0.75rem;">Reset</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-title"><span>Manufacturer</span></div>
+                        <div class="filter-options" id="company-filter-options">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-title"><span>Body Type</span></div>
+                        <select id="filter-body-type" class="form-control">
+                            <option value="all">All Body Styles</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="Coupe">Coupe</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Hypercar">Hypercar</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-title"><span>Powertrain</span></div>
+                        <select id="filter-fuel-type" class="form-control">
+                            <option value="all">All Fuel Types</option>
+                            <option value="Electric">Electric (EV)</option>
+                            <option value="Hybrid">Hybrid (PHEV / HPEV)</option>
+                            <option value="Gasoline">Gasoline / V8 / V12</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-title"><span>Price Range ($)</span></div>
+                        <div class="price-range-inputs">
+                            <input type="number" id="price-min" class="price-input" placeholder="Min $" min="0"
+                                step="10000">
+                            <span style="color:var(--text-dim);">-</span>
+                            <input type="number" id="price-max" class="price-input" placeholder="Max $" min="0"
+                                step="10000">
+                        </div>
+                        <button id="btn-apply-filters" class="btn btn-primary btn-sm"
+                            style="width:100%; margin-top: 1rem;">Apply Price Filter</button>
+                    </div>
+                </aside>
+
+                <div class="catalog-main">
+                    <div class="catalog-toolbar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-input"
+                                placeholder="Search model, brand (e.g., Porsche, Taycan, V8)...">
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span id="cars-count"
+                                style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">Loading...</span>
+                            <select id="sort-select" class="sort-select">
+                                <option value="newest">Sort by: Featured</option>
+                                <option value="price_low">Price: Low to High</option>
+                                <option value="price_high">Price: High to Low</option>
+                                <option value="power_high">Horsepower: High to Low</option>
+                                <option value="speed_high">Top Speed: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="cars-grid" id="cars-grid">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="car-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close-btn"><i class="fas fa-times"></i></button>
+            <div class="modal-grid">
+                <div class="modal-gallery">
+                    <img src="" id="modal-car-image" alt="Car Preview">
+                    <div class="spec-matrix" style="margin-bottom:0;">
+                        <div class="spec-pill">
+                            <span class="label">Power</span>
+                            <span class="val" id="modal-spec-hp">-</span>
+                        </div>
+                        <div class="spec-pill">
+                            <span class="label">0-60 MPH</span>
+                            <span class="val" id="modal-spec-060">-</span>
+                        </div>
+                        <div class="spec-pill">
+                            <span class="label">Top Speed</span>
+                            <span class="val" id="modal-spec-speed">-</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+                        <strong>Powertrain:</strong> <span id="modal-spec-engine">-</span> | <strong>Capacity:</strong>
+                        <span id="modal-spec-seats">-</span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="car-badge-pill" id="modal-car-company" style="position:static;">Brand</span>
+                    <h2 class="section-title" id="modal-car-title" style="margin: 0.5rem 0; font-size: 2rem;">Car Model
+                    </h2>
+                    <p id="modal-car-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    </p>
+
+                    <div id="modal-options-list" class="options-checklist">
+                    </div>
+
+                    <div class="price-summary-box">
+                        <div>
+                            <span class="price-label">Configured Total Price</span>
+                            <div class="price-val" id="modal-total-price">$0</div>
+                        </div>
+                    </div>
+
+                    <form id="inquiry-form" class="inquiry-form">
+                        <input type="hidden" id="modal-car-id-input" value="">
+                        <h4 style="color: var(--text-bright); font-size: 1rem;">Book Test Drive / Contact Specialist
+                        </h4>
+                        <div class="form-group">
+                            <label for="inquiry-name">Full Name *</label>
+                            <input type="text" id="inquiry-name" class="form-control" placeholder="e.g. John Doe"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inquiry-email">Email Address *</label>
+                            <input type="email" id="inquiry-email" class="form-control" placeholder="john@example.com"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inquiry-phone">Phone Number *</label>
+                            <input type="tel" id="inquiry-phone" class="form-control" placeholder="+1 (555) 000-0000"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inquiry-type">Inquiry Purpose</label>
+                            <select id="inquiry-type" class="form-control">
+                                <option value="Test Drive">Request Test Drive</option>
+                                <option value="Price Quote">Request Official Price Quote</option>
+                                <option value="Customization">Factory Customization Order</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inquiry-message">Additional Notes</label>
+                            <textarea id="inquiry-message" class="form-control" rows="2"
+                                placeholder="Preferred date or dealership location..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 0.5rem;">
+                            <i class="fas fa-paper-plane"></i> Submit Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand-logo">
+                        <div class="logo-icon"><i class="fas fa-car"></i></div>
+                        <div>APEX<span class="highlight">AUTO</span></div>
+                    </a>
+                    <p>The world's premiere luxury supercar catalog and dealership portal. Driven by innovation,
+                        performance, and craftsmanship.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="cars.html">Cars Catalog</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Manufacturers</h4>
+                    <ul class="footer-links">
+                        <li><a href="cars.html?brand=1">Porsche</a></li>
+                        <li><a href="cars.html?brand=2">Tesla</a></li>
+                        <li><a href="cars.html?brand=6">Ferrari</a></li>
+                        <li><a href="cars.html?brand=7">Lamborghini</a></li>
+                        <li><a href="cars.html?brand=3">BMW M Series</a></li>
+                        <li><a href="cars.html?brand=4">Mercedes-AMG</a></li>
+                        <li><a href="cars.html?brand=5">Audi</a></li>
+                        <li><a href="cars.html?brand=8">Ford</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">VIP Newsletter</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem;">Subscribe for
+                        exclusive vehicle releases and track day invitations.</p>
+                    <form id="newsletter-form" class="newsletter-form">
+                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Apex Auto Inc. All rights reserved</div>
+                <div>Designed by Prashant Upadhyay</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cars.js"></script>
+</body>
+
+</html>

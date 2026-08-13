@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Auto | Premium & Luxury Supercar Showcase</title>
+    <meta name="description"
+        content="Explore premier luxury supercars, electric hypercars, and high-performance vehicles from Porsche, Tesla, Ferrari, BMW, Mercedes-Benz, and Audi.">
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon"><i class="fas fa-car"></i></div>
+                <div>APEX<span class="highlight">AUTO</span></div>
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="cars.html" class="nav-link">Cars Catalog</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary btn-sm btn-schedule-test-drive">
+                    <i class="fas fa-calendar-alt"></i> Book Test Drive
+                </button>
+                <button class="mobile-toggle" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <i class="fas fa-bolt"></i> Next-Gen Automotive Engineering
+                    </div>
+                    <h1 class="hero-title">Discover The Peak Of <span class="gradient-text">Automotive Excellence</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Explore the world's most elite supercars, electrified grand tourers, and hypercars. Complete
+                        with full performance specifications, custom option packages, and live pricing.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="cars.html" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Explore All Models
+                        </a>
+                        <a href="about.html" class="btn btn-outline">
+                            <i class="fas fa-info-circle"></i> Discover Apex Auto
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-num">1,020<span>+</span></div>
+                            <div class="stat-label">Max Horsepower</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">1.9<span>s</span></div>
+                            <div class="stat-label">0-60 MPH Record</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">217<span>MPH</span></div>
+                            <div class="stat-label">Top Velocity</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-visual-card">
+                        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&auto=format&fit=crop&q=80"
+                            alt="Porsche Taycan Turbo S">
+                        <div class="hero-visual-overlay">
+                            <div>
+                                <span class="hero-car-badge">EV Flagship</span>
+                                <h3 class="hero-car-title">Porsche Taycan Turbo S</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted);">750 HP • 0-60 in 2.6s</p>
+                            </div>
+                            <div class="hero-car-price">$194,900</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="brands-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Premier Partnerships</span>
+                    <h2 class="section-title">World-Class Car Manufacturers</h2>
+                    <p class="section-desc">Browse our curated lineup of iconic automotive brands engineered for
+                        precision and luxury.</p>
+                </div>
+                <div class="brands-grid" id="brand-grid-home">
+                </div>
+            </div>
+        </section>
+
+        <section class="moving-gallery-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle"><i class="fas fa-fire" style="color:var(--primary-cyan)"></i> Top
+                        Flagships & Prices</span>
+                    <h2 class="section-title">Performance <span class="gradient-text">Gallery</span></h2>
+                    <p class="section-desc">Browse top models, specifications, and live pricing from elite automotive
+                        manufacturers.</p>
+                </div>
+            </div>
+
+            <div class="gallery-slider-wrapper">
+                <button class="slider-nav-btn prev" id="slider-prev-btn" aria-label="Previous"><i
+                        class="fas fa-chevron-left"></i></button>
+                <button class="slider-nav-btn next" id="slider-next-btn" aria-label="Next"><i
+                        class="fas fa-chevron-right"></i></button>
+
+                <div class="slider-track" id="homepage-slider-track">
+                </div>
+            </div>
+        </section>
+
+        <section class="cars-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Curated Collection</span>
+                    <h2 class="section-title">Featured Performance Vehicles</h2>
+                    <p class="section-desc">Discover top models with high-octane engineering, advanced battery
+                        technology, and bespoke options.</p>
+                </div>
+
+                <div class="cars-grid" id="cars-grid">
+                </div>
+
+                <div style="text-align: center; margin-top: 3.5rem;">
+                    <a href="cars.html" class="btn btn-outline">
+                        View All Vehicles & Options <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Engineering Mastery</span>
+                    <h2 class="section-title">Technological Features & Options</h2>
+                    <p class="section-desc">Pushing the boundaries of speed, aerodynamics, and sustainable powertrain
+                        intelligence.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-charging-station"></i></div>
+                        <h3>800V Ultra-Fast Charging</h3>
+                        <p>High-voltage architecture delivering 5%-80% battery replenishment in under 18 minutes for
+                            effortless long-distance grand touring.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+                        <h3>Active Aerodynamics</h3>
+                        <p>Real-time telemetry controlled rear wings, active diffuser flaps, and carbon fiber underbody
+                            tunnels providing over 1,800 lbs of downforce.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                        <h3>Autonomous Intelligence</h3>
+                        <p>360-degree LiDAR, radar, and neural vision computing array enabling point-to-point self
+                            navigation and automated track line optimization.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Carbon Ceramic Matrix</h3>
+                        <p>Fade-free stopping power with lightweight silicon-carbide composite brake discs capable of
+                            withstanding temperatures exceeding 1,800°F.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-box">
+                    <div class="cta-content">
+                        <h2 class="cta-title">Ready To Experience The Thrill?</h2>
+                        <p class="cta-desc">Schedule a private track consultation or test drive with our senior
+                            automotive specialists today.</p>
+                        <button class="btn btn-gold btn-schedule-test-drive">
+                            <i class="fas fa-calendar-check"></i> Schedule Test Drive
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="car-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close-btn"><i class="fas fa-times"></i></button>
+            <div class="modal-grid">
+                <div class="modal-gallery">
+                    <img src="" id="modal-car-image" alt="Car Showcase">
+                    <div class="spec-matrix" style="margin-bottom:0;">
+                        <div class="spec-pill">
+                            <span class="label">Power</span>
+                            <span class="val" id="modal-spec-hp">-</span>
+                        </div>
+                        <div class="spec-pill">
+                            <span class="label">0-60 MPH</span>
+                            <span class="val" id="modal-spec-060">-</span>
+                        </div>
+                        <div class="spec-pill">
+                            <span class="label">Top Speed</span>
+                            <span class="val" id="modal-spec-speed">-</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+                        <strong>Powertrain:</strong> <span id="modal-spec-engine">-</span> | <strong>Capacity:</strong>
+                        <span id="modal-spec-seats">-</span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="car-badge-pill" id="modal-car-company" style="position:static;">Brand</span>
+                    <h2 class="section-title" id="modal-car-title" style="margin: 0.5rem 0; font-size: 2rem;">Car Model
+                    </h2>
+                    <p id="modal-car-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    </p>
+
+                    <div id="modal-options-list" class="options-checklist">
+                    </div>
+
+                    <div class="price-summary-box">
+                        <div>
+                            <span class="price-label">Configured Price</span>
+                            <div class="price-val" id="modal-total-price">$0</div>
+                        </div>
+                    </div>
+
+                    <form id="inquiry-form" class="inquiry-form">
+                        <input type="hidden" id="modal-car-id-input" value="">
+                        <h4 style="color: var(--text-bright); font-size: 1rem;">Book A Test Drive / Submit Inquiry</h4>
+                        <div class="form-group">
+                            <label for="inquiry-name">Full Name *</label>
+                            <input type="text" id="inquiry-name" class="form-control" placeholder="e.g. John Doe"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inquiry-email">Email Address *</label>
+                            <input type="email" id="inquiry-email" class="form-control" placeholder="john@example.com"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inquiry-phone">Phone Number *</label>
+                            <input type="tel" id="inquiry-phone" class="form-control" placeholder="+1 (555) 000-0000"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inquiry-type">Inquiry Purpose</label>
+                            <select id="inquiry-type" class="form-control">
+                                <option value="Test Drive">Request Test Drive</option>
+                                <option value="Price Quote">Request Price Quote & Financing</option>
+                                <option value="Customization">Custom Factory Order</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inquiry-message">Special Instructions / Notes</label>
+                            <textarea id="inquiry-message" class="form-control" rows="2"
+                                placeholder="Preferred date, location or trade-in info..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 0.5rem;">
+                            <i class="fas fa-paper-plane"></i> Submit Request to Dealer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand-logo">
+                        <div class="logo-icon"><i class="fas fa-car"></i></div>
+                        <div>APEX<span class="highlight">AUTO</span></div>
+                    </a>
+                    <p>The world's premiere luxury supercar catalog and dealership portal. Driven by innovation,
+                        performance, and craftsmanship.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="cars.html">Cars Catalog</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Manufacturers</h4>
+                    <ul class="footer-links">
+                        <li><a href="cars.html?brand=1">Porsche</a></li>
+                        <li><a href="cars.html?brand=2">Tesla</a></li>
+                        <li><a href="cars.html?brand=6">Ferrari</a></li>
+                        <li><a href="cars.html?brand=7">Lamborghini</a></li>
+                        <li><a href="cars.html?brand=3">BMW M Series</a></li>
+                        <li><a href="cars.html?brand=4">Mercedes-AMG</a></li>
+                        <li><a href="cars.html?brand=5">Audi</a></li>
+                        <li><a href="cars.html?brand=8">Ford</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">VIP Newsletter</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem;">Subscribe for
+                        exclusive vehicle releases and track day invitations.</p>
+                    <form id="newsletter-form" class="newsletter-form">
+                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Apex Auto Inc. All rights reserved.</div>
+                <div>Designed by Prashant Upadhyay </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cars.js"></script>
+</body>
+
+</html>
